@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@800&display=swap" rel="stylesheet">
+<style>
+  /* If you have a licensed web font file for the grotesque, upload it to your site and
+     uncomment this, replacing the URL (use the file's .woff2 link):
+  @font-face {
+    font-family: 'CountdownFont';
+    src: url('https://YOUR-SITE.com/fonts/YourGrotesque-Bold.woff2') format('woff2');
+    font-weight: 700;
+  }
+  */
+  html, body { margin: 0; height: 100%; background: #000; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    /* Paid Arabic Grotesque-style fonts are tried first (only if installed/self-hosted), then the free Hanken Grotesk */
+    font-family: 'Basis Grotesque Arabic', 'Forme Grotesque Arabic', 'Arabic Grotesque', 'Hanken Grotesk', Arial, sans-serif;
+    font-weight: 800;
+  }
+  #timer {
+    font-size: clamp(24px, 8.4vw, 100px);
+    line-height: 1.1;
+    white-space: nowrap;
+    color: #00ff00;
+    text-shadow: 0 0 6px rgba(0,255,0,.9), 0 0 18px rgba(0,255,0,.6), 0 0 36px rgba(0,255,0,.35);
+  }
+</style>
+</head>
+<body>
+<div id="timer">00D:00H:00M:00S</div>
+
+<script>
+  // Sale ends 02-12-2026 23:59. In December the UK is on GMT, so UTC = UK time.
+  // The "Z" means everyone worldwide counts down to the same moment.
+  var SALE_END   = new Date("2026-12-02T23:59:00Z");
+  var ENDED_TEXT = "SALE ENDED";
+
+  var el = document.getElementById("timer");
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function tick() {
+    var s = Math.floor((SALE_END - new Date()) / 1000);
+    if (s <= 0) { el.textContent = ENDED_TEXT; return false; }
+    var d = Math.floor(s / 86400); s -= d * 86400;
+    var h = Math.floor(s / 3600);  s -= h * 3600;
+    var m = Math.floor(s / 60);    s -= m * 60;
+    el.textContent = pad(d) + "D:" + pad(h) + "H:" + pad(m) + "M:" + pad(s) + "S";
+    return true;
+  }
+  tick();
+  var t = setInterval(function () { if (!tick()) clearInterval(t); }, 1000);
+</script>
+</body>
+</html>
